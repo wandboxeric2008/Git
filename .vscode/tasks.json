@@ -1,0 +1,52 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Git: build",
+            "detail": "cmake -B build && cmake --build build (run inside WSL/Linux)",
+            "type": "shell",
+            "command": "bash",
+            "args": ["build.sh"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Git: test",
+            "detail": "Run all 77 local test points",
+            "type": "shell",
+            "command": "bash",
+            "args": ["test.sh"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": "test",
+            "problemMatcher": []
+        },
+        {
+            "label": "Git: build (from Windows via wsl.exe)",
+            "type": "process",
+            "command": "wsl.exe",
+            "args": ["-e", "bash", "build.sh"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Git: test (from Windows via wsl.exe)",
+            "type": "process",
+            "command": "wsl.exe",
+            "args": ["-e", "bash", "test.sh"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        }
+    ]
+}
