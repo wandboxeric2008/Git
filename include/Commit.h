@@ -1,29 +1,29 @@
 #ifndef COMMIT_H
 #define COMMIT_H
 
-#include <string>
-#include <vector>
+#include<string>
+#include<vector>
 
-/**
- * A snapshot of the whole working tree together with its history metadata.
- *
- * Objects are immutable: a commit is addressed by the SHA-1 of its
- * serialized form, so every field below participates in the commit ID.
- */
-struct Commit {
-    std::string id;                  // 40 hexadecimal characters, empty if not stored yet
-    std::string treeId;              // id of the root tree object
-    std::vector<std::string> parents;// first parent first; at most two parents
-    long long timestamp = 0;         // seconds since the Unix epoch
-    std::string message;             // free-form commit message
-
-    /** Rebuild a commit from the payload of a stored commit object. */
-    static Commit parse(const std::string& id, const std::string& data);
-
-    /** Serialize everything except the id; hashing this text yields the id. */
+//一张照片
+//【成员】string          id        本照片的id
+//        string         treeId    本照片的内容清单的id
+//        vector<string> parents   父照片的id（第1父在前，至多2个）
+//        long long      timestamp 本照片的拍摄时间
+//        string         message   本照片背面的日记
+struct Commit{
+    std::string id;//本照片的id
+    std::string treeId;//本照片的内容清单的id
+    std::vector<std::string> parents;//父照片的id（第1父在前，至多2个）
+    long long timestamp=0;//本照片的拍摄时间
+    std::string message;//本照片背面的日记
+    
+    static Commit parse(const std::string& id,const std::string& data);
     std::string serialize() const;
-
-    bool isMerge() const { return parents.size() > 1; }
+    
+    //判断本提交是否由merge产生
+    bool isMerge() const{
+        return (bool)(parents.size()==2);
+    }
 };
 
-#endif // COMMIT_H
+#endif
